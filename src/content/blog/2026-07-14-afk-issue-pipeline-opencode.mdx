@@ -22,7 +22,7 @@ type: "technical"
 
 The workflow is built on [Matt Pocock's engineering skills](https://github.com/mattpocock/skills). His pattern — `to-prd` → `to-issues` → `triage` — produces structured issues with acceptance criteria and a UAT plan. The [Ralph loop](https://ghuntley.com/ralph/) runs through them: fresh agent per iteration, memory through files, one task at a time. I've found this produces good results:
 
-See Below for an example issue file for *loop*
+Below is a final issue file after both agents have processed it. The initial version only has the `Status`, `What to build`, `Acceptance criteria`, `UAT Plan`, and `Blocked by` sections — agents append `Test Results`, `UAT Results`, `Changes made`, etc. as they work through the pipeline.
 
 ```markdown
 # 03 - Add scroll bars to run screen
