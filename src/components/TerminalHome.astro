@@ -90,17 +90,7 @@ Focus:   ML, Agentic AI, Statistics
         <a href="/blog">./view-all-posts</a>
       </div>
 
-      <hr class="proto-b__hr" />
-
-      <div class="proto-b__cta">
-        <form class="proto-b__cv-form" id="cv-form">
-          <span class="proto-b__prompt-symbol">❯</span>
-          <span class="proto-b__cmd-text">request-cv </span>
-          <input type="email" id="cv-email" placeholder="your@email.com" required class="proto-b__cv-input" aria-label="Email address for CV link" />
-          <button type="submit" class="proto-b__btn proto-b__btn--primary">./send</button>
-        </form>
-        <p class="proto-b__cv-success" id="cv-success" hidden>✓ Link sent — check your inbox</p>
-      </div>
+      
     </main>
   </div>
 </section>
@@ -126,33 +116,6 @@ Focus:   ML, Agentic AI, Statistics
 
     const initial = document.documentElement.getAttribute('data-theme') || 'dark';
     updateThemeUI(initial);
-  }
-
-  const cvForm = document.getElementById('cv-form');
-  const cvSuccess = document.getElementById('cv-success');
-  if (cvForm) {
-    cvForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('cv-email').value;
-      const btn = cvForm.querySelector('button');
-      btn.textContent = './sending';
-      btn.disabled = true;
-      try {
-        const res = await fetch('/api/request-cv', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
-        if (!res.ok) throw new Error();
-        cvForm.style.display = 'none';
-        cvSuccess.hidden = false;
-      } catch {
-        btn.textContent = './send';
-        btn.disabled = false;
-        btn.textContent = '× error';
-        setTimeout(() => { btn.textContent = './send'; }, 3000);
-      }
-    });
   }
 </script>
 
@@ -486,50 +449,6 @@ Focus:   ML, Agentic AI, Statistics
     color: var(--color-accent-hover);
   }
 
-  .proto-b__cta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .proto-b__cv-form {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    flex-wrap: nowrap;
-  }
-
-  .proto-b__cv-input {
-    background: transparent;
-    border: none;
-    color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    margin-left: 0.75rem;
-    padding: 0;
-    outline: none;
-    flex: 1;
-    min-width: 0;
-    caret-color: var(--color-accent);
-  }
-
-  .proto-b__cv-input::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.5;
-  }
-
-  .proto-b__cv-form .proto-b__btn {
-    margin-left: 1.5rem;
-    flex-shrink: 0;
-  }
-
-  .proto-b__cv-success {
-    font-size: 0.85rem;
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    margin: 0;
-  }
-
   .proto-b__btn {
     display: inline-flex;
     align-items: center;
@@ -581,6 +500,5 @@ Focus:   ML, Agentic AI, Statistics
     .proto-b__headline { font-size: 1.75rem; }
     .proto-b__post { grid-template-columns: 1fr; gap: 0.25rem; }
     .proto-b__post-meta { display: flex; gap: 0.5rem; }
-    .proto-b__cta { flex-direction: column; }
   }
 </style>

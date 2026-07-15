@@ -60,6 +60,7 @@ const twitterHandle = '@sambath__s';
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": `${siteUrl}/#person`,
       "name": "Sambath S",
       "url": siteUrl,
       "jobTitle": "Senior Data Scientist",
@@ -67,7 +68,12 @@ const twitterHandle = '@sambath__s';
       "sameAs": [
         "https://github.com/sambaths",
         "https://linkedin.com/in/sambaths"
-      ]
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "sambaths1@outlook.com",
+        "contactType": "email"
+      }
     })} />
   ) : (
     <script type="application/ld+json" set:html={JSON.stringify({
