@@ -17,7 +17,8 @@ If you've ever used `None` to represent "missing" or "default" values in Python,
 
 Enter **sentinel objects**—a Pythonic pattern that solves this problem elegantly. Unlike `None`, a sentinel is a **unique, immutable object** that acts as an unambiguous placeholder for "no value" or "not provided." It's a technique used internally in popular libraries like `attrs`, `pydantic`, and even the Python standard library, yet few developers leverage it in their own code.
 
-Why Not Just Use `None` (or `Ellipsis`)?
+### Why Not Just Use `None` (or `Ellipsis`)?
+
 `None` is a valid input in many cases (e.g., database fields, API responses).
 
 `Ellipsis (...)` is sometimes used as a placeholder, but it's not semantically meaningful and can confuse readers.
@@ -112,7 +113,7 @@ While powerful, sentinels aren't always necessary. Use them when:
 
 ---
 
-*Did you Know ? - Sentinel Patterns in the Wild*:
+*Did you know? — Sentinel Patterns in the Wild*:
 - The `dataclasses` module uses `MISSING` internally to detect unprovided default values.
 - The `requests` library uses sentinels to distinguish between explicit `None` and omitted arguments in query parameters.
 

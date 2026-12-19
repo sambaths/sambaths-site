@@ -1,9 +1,24 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { cycleTheme, applyTheme, initTheme, THEMES } from './theme';
+import { cycleTheme, applyTheme, initTheme, normalizeTheme, THEMES } from './theme';
 
 describe('THEMES', () => {
   it('contains dark, light, contrast', () => {
     expect(THEMES).toEqual(['dark', 'light', 'contrast']);
+  });
+});
+
+describe('normalizeTheme', () => {
+  it('keeps valid themes', () => {
+    expect(normalizeTheme('dark')).toBe('dark');
+    expect(normalizeTheme('light')).toBe('light');
+    expect(normalizeTheme('contrast')).toBe('contrast');
+  });
+
+  it('maps invalid values to dark', () => {
+    expect(normalizeTheme('')).toBe('dark');
+    expect(normalizeTheme('system')).toBe('dark');
+    expect(normalizeTheme(null)).toBe('dark');
+    expect(normalizeTheme(undefined)).toBe('dark');
   });
 });
 
@@ -40,6 +55,26 @@ describe('applyTheme', () => {
     applyTheme('contrast');
     expect(localStorage.getItem('theme')).toBe('contrast');
   });
+
+  it('returns the applied normalized theme', () => {
+    expect(applyTheme('light')).toBe('light');
+    expect(applyTheme('bogus')).toBe('dark');
+  });
+
+  it('normalizes invalid themes to dark', () => {
+    applyTheme('bogus');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
+  });
+
+  it('dispatches themechange with the normalized theme detail', () => {
+    const listener = vi.fn();
+    document.addEventListener('themechange', listener);
+    applyTheme('contrast');
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect((listener.mock.calls[0][0] as CustomEvent).detail).toEqual({ theme: 'contrast' });
+    document.removeEventListener('themechange', listener);
+  });
 });
 
 describe('initTheme', () => {
@@ -59,5 +94,13 @@ describe('initTheme', () => {
     const result = initTheme();
     expect(result).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
+
+  it('normalizes invalid stored theme to dark', () => {
+    localStorage.setItem('theme', 'invalid-theme');
+    const result = initTheme();
+    expect(result).toBe('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
   });
 });

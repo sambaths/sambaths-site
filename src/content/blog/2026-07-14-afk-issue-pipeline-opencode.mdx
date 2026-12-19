@@ -92,7 +92,7 @@ None — can start immediately.
 
 **Verdict**: All 4/4 steps passed — PASS
 
-Note: UAT step 3 and 4 reference test names `TestRunScroll` and `TestRunAutoScroll` that don't exist in the codebase. The actual scroll and auto-scroll tests exist under specific names (prefix `TestViewportScroll*`, `TestViewportGoto*`, `TestAutoScroll*`, `TestManualScroll*`, `TestGEnd*`, `TestEndReenables*`, `TestHome*`, `TestGDisables*`). All real tests pass, exercising the correct code paths.
+Note: UAT steps 3 and 4 reference test names `TestRunScroll` and `TestRunAutoScroll` that don't exist in the codebase. The actual scroll and auto-scroll tests exist under specific names (prefix `TestViewportScroll*`, `TestViewportGoto*`, `TestAutoScroll*`, `TestManualScroll*`, `TestGEnd*`, `TestEndReenables*`, `TestHome*`, `TestGDisables*`). All real tests pass, exercising the correct code paths.
 
 ## Test Results
 
@@ -126,7 +126,7 @@ Four tokens: `COMPLETE`, `TEST_PASS`, `TEST_FAIL`, `NO_MORE_TASKS`.
 
 **Checksums.** SHA-256 on every issue file so drift gets caught.
 
-**A Go TUI instead of bash scripts.** Matt's original [Ralph loop](https://ghuntley.com/ralph/) uses bash. I wanted a compiled binary I could use it across my laptop and vps, so I embedded the agent prompt in the binary.
+**A Go TUI instead of bash scripts.** Matt's original [Ralph loop](https://ghuntley.com/ralph/) uses bash. I wanted a compiled binary I could use across my laptop and VPS, so I embedded the agent prompt in the binary.
 
 The issue format and implement-then-test pattern are from [Matt's skills](https://github.com/mattpocock/skills). The [README](https://github.com/sambaths/loop) documents exactly what's different.
 
@@ -156,7 +156,7 @@ On the next iteration, loop picks up the file again — this time with a testing
 | 3 | Google OAuth flow | Auth page | Redirect | PASS |
 ```
 
-All pass? `TEST_PASS`, file moves to `done/`. Any fail? `TEST_FAIL`, file goes back to `docs/issues/` with the UAT results removed but a comments section that details on what went wrong. The implementing agent sees exactly what broke — failed steps, expected vs actual output, everything — and gets another pass. Max 5 retries, then `unable/`.
+All pass? `TEST_PASS`, file moves to `done/`. Any fail? `TEST_FAIL`, file goes back to `docs/issues/` with the UAT results removed but a comments section that details what went wrong. The implementing agent sees exactly what broke — failed steps, expected vs actual output, everything — and gets another pass. Max 5 retries, then `unable/`.
 
 This closed loop is the point. The cycle keeps going until the tests pass or it runs out of runway.
 

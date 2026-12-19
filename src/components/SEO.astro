@@ -7,12 +7,13 @@ export interface Props {
   type?: 'website' | 'article';
   publishedTime?: string;
   tags?: string[];
+  absoluteTitle?: boolean;
 }
 
-const { title, description, image, url, type = 'website', publishedTime, tags } = Astro.props;
+const { title, description, image, url, type = 'website', publishedTime, tags, absoluteTitle = false } = Astro.props;
 
 const siteTitle = 'Sambath S';
-const fullTitle = title === siteTitle ? siteTitle : `${title} | Sambath S`;
+const fullTitle = absoluteTitle ? title : title === siteTitle ? siteTitle : `${title} | Sambath S`;
 const siteUrl = 'https://sambaths.com';
 const canonicalUrl = url ? new URL(url, siteUrl).href : siteUrl;
 const ogImage = image || '/images/og-default.png';
@@ -63,8 +64,8 @@ const twitterHandle = '@sambath__s';
       "@id": `${siteUrl}/#person`,
       "name": "Sambath S",
       "url": siteUrl,
-      "jobTitle": "Senior Data Scientist",
-      "description": "I build AI systems that solve real problems. Strategy, code, deployment — I do it all, and I explain it along the way.",
+      "jobTitle": "AI and ML Engineer",
+      "description": "AI and ML engineer helping small and medium businesses put AI to work — websites, processes and practical AI/ML to grow revenue, improve key metrics and get future-ready. Previously led teams building end-to-end solutions for Fortune 500 clients.",
       "sameAs": [
         "https://github.com/sambaths",
         "https://linkedin.com/in/sambaths"

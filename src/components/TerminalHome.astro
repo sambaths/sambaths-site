@@ -9,243 +9,253 @@ const latestPosts = allPosts
 ---
 
 <section class="proto-b" id="proto-b-root">
-  <div class="container proto-b__inner">
-    <aside class="proto-b__sidebar" aria-label="Quick info">
-      <div class="proto-b__card proto-b__nav-card">
-        <p class="proto-b__prompt">
-          <span class="proto-b__prompt-symbol">❯</span>
-          <span class="proto-b__cmd-text">cd ~ &amp;&amp; ls -la</span>
-        </p>
-        <nav class="proto-b__nav">
-          <a href="/" class="proto-b__nav-link">~/home</a>
-          <a href="/blog" class="proto-b__nav-link">~/blog</a>
+  <div class="proto-b__container">
+    <header class="proto-b__top">
+      <span class="proto-b__brand">
+        <span class="proto-b__prompt-symbol">❯</span> Sambath S
+      </span>
+      <div class="proto-b__top-right">
+        <nav class="proto-b__nav" aria-label="Page sections">
+          <a href="#services">Services</a>
+          <a href="#writing">Writing</a>
         </nav>
-        <button class="proto-b__theme-btn" id="proto-b-theme" aria-label="Toggle theme">
+        <button class="proto-b__theme-btn" id="proto-b-theme" type="button" aria-label="Switch to light theme" title="Switch to light theme">
           <span class="proto-b__theme-label" id="proto-b-theme-label">theme: dark</span>
         </button>
       </div>
+    </header>
 
-      <div class="proto-b__card">
-        <p class="proto-b__prompt">
-          <span class="proto-b__prompt-symbol">❯</span>
-          <span class="proto-b__cmd-text">whoami</span>
-        </p>
-        <pre class="proto-b__block proto-b__whoami">
-Name:    Sambath S
-Title:   AI Engineer
-Focus:   ML, Agentic AI, Statistics
-        </pre>
-      </div>
-
-      <div class="proto-b__card">
-        <p class="proto-b__prompt">
-          <span class="proto-b__prompt-symbol">❯</span>
-          <span class="proto-b__cmd-text">ls ./expertise/</span>
-        </p>
-        <div class="proto-b__badge-grid">
-          <span class="proto-b__badge">Agentic</span>
-          <span class="proto-b__badge">AI</span>
-          <span class="proto-b__badge">Machine Learning</span>
-          <span class="proto-b__badge">Data Science</span>
-          <span class="proto-b__badge">Systems</span>
-        </div>
-      </div>
-
-      <div class="proto-b__card">
-        <p class="proto-b__prompt">
-          <span class="proto-b__prompt-symbol">❯</span>
-          <span class="proto-b__cmd-text">cat ./contact</span>
-        </p>
-        <div class="proto-b__contact">
-          <span class="proto-b__contact-line"><span class="proto-b__contact-key">email</span>   <a href="mailto:sambaths1@outlook.com">sambaths1@outlook.com</a></span>
-          <span class="proto-b__contact-line"><span class="proto-b__contact-key">github</span>  <a href="https://github.com/sambaths" target="_blank">github.com/sambaths</a></span>
-          <span class="proto-b__contact-line"><span class="proto-b__contact-key">linkedin</span> <a href="https://linkedin.com/in/sambaths" target="_blank">in/sambaths</a></span>
-          <span class="proto-b__contact-line"><span class="proto-b__contact-key">x</span>       <a href="https://x.com/sambath__s" target="_blank">@sambath__s</a></span>
-        </div>
-      </div>
-
-    </aside>
-
-    <main class="proto-b__main">
+    <div class="proto-b__hero">
       <p class="proto-b__big-prompt">
         <span class="proto-b__prompt-symbol">❯</span>
-        <span class="proto-b__cmd-text">echo "figuring_out.py"</span>
+        <span class="proto-b__cmd-text">echo "put_ai_to_work.py"</span>
       </p>
 
-      <h1 class="proto-b__headline">
-        Why it works <span class="proto-b__accent">matters more</span> than that it works.
-      </h1>
+      <h1 class="proto-b__headline">Put AI to work growing your business.</h1>
 
-      <hr class="proto-b__hr" />
+      <p class="proto-b__lead">I'm an AI and ML engineer. I previously led teams that built end-to-end solutions for Fortune 500 clients — now I help small and medium businesses use AI to grow revenue, improve key metrics and get future-ready.</p>
 
+      <a class="proto-b__btn proto-b__btn--primary proto-b__cta" href="https://cal.com/sambath-s-3fyq26/30min" target="_blank" rel="noopener noreferrer">Book a free call</a>
+    </div>
+
+    <section class="proto-b__section proto-b__latest" id="writing" aria-labelledby="proto-b-latest-heading">
       <p class="proto-b__prompt">
         <span class="proto-b__prompt-symbol">❯</span>
         <span class="proto-b__cmd-text">cat ./latest-posts</span>
       </p>
 
-      {latestPosts.map(post => <PostCard post={post} />)}
+      <h2 class="proto-b__heading" id="proto-b-latest-heading">Latest writing</h2>
+
+      <div class="proto-b__latest-list">
+        {latestPosts.map(post => <PostCard post={post} />)}
+      </div>
 
       <div class="proto-b__more">
         <span class="proto-b__prompt-symbol">❯</span>
         <a href="/blog">./view-all-posts</a>
       </div>
+    </section>
 
-      
-    </main>
+    <section class="proto-b__section proto-b__services" id="services" aria-labelledby="proto-b-services-heading">
+      <p class="proto-b__prompt">
+        <span class="proto-b__prompt-symbol">❯</span>
+        <span class="proto-b__cmd-text">cat ./services</span>
+      </p>
+
+      <h2 class="proto-b__heading" id="proto-b-services-heading">What I can help with.</h2>
+
+      <div class="proto-b__services-list">
+        <article class="proto-b__service">
+          <h3 class="proto-b__service-title">Get AI-ready</h3>
+          <p class="proto-b__service-desc">Practical foundations across your data, tools, workflow and website — what's ready, what's missing and what's worth fixing first.</p>
+        </article>
+        <article class="proto-b__service">
+          <h3 class="proto-b__service-title">Improve how you work</h3>
+          <p class="proto-b__service-desc">A sharper website, simpler processes and practical automation that remove manual work.</p>
+        </article>
+        <article class="proto-b__service">
+          <h3 class="proto-b__service-title">Build it end to end</h3>
+          <p class="proto-b__service-desc">Websites, data pipelines, models and AI/ML systems — from first prototype to a working system your team can run.</p>
+        </article>
+      </div>
+
+      <p class="proto-b__services-note">It starts with a free call to understand your business and goals. From there, I tailor the work to your requirements.</p>
+      <p class="proto-b__services-breadth">My background spans analytics, AI/ML, forecasting, pricing and promotions, predictive maintenance, web apps, LLM/RAG and ML infrastructure.</p>
+    </section>
+
+    <section class="proto-b__section proto-b__about" aria-label="About and contact">
+      <div class="proto-b__about-grid">
+        <div class="proto-b__about-col">
+          <p class="proto-b__prompt">
+            <span class="proto-b__prompt-symbol">❯</span>
+            <span class="proto-b__cmd-text">about</span>
+          </p>
+          <h2 class="proto-b__heading">About</h2>
+          <p class="proto-b__bio">I'm Sambath S, an AI and ML engineer. I previously led teams that built end-to-end solutions for Fortune 500 clients. Now I help small and medium businesses get AI-ready, simplify how they work and build practical AI/ML systems that earn their keep.</p>
+        </div>
+
+        <div class="proto-b__about-col">
+          <p class="proto-b__prompt">
+            <span class="proto-b__prompt-symbol">❯</span>
+            <span class="proto-b__cmd-text">contact</span>
+          </p>
+          <ul class="proto-b__contact-list">
+            <li class="proto-b__contact-line">
+              <span class="proto-b__contact-key">email</span>
+              <a href="mailto:sambaths1@outlook.com">sambaths1@outlook.com</a>
+            </li>
+            <li class="proto-b__contact-line">
+              <span class="proto-b__contact-key">github</span>
+              <a href="https://github.com/sambaths" target="_blank">github.com/sambaths</a>
+            </li>
+            <li class="proto-b__contact-line">
+              <span class="proto-b__contact-key">linkedin</span>
+              <a href="https://linkedin.com/in/sambaths" target="_blank">in/sambaths</a>
+            </li>
+            <li class="proto-b__contact-line">
+              <span class="proto-b__contact-key">x</span>
+              <a href="https://x.com/sambath__s" target="_blank">@sambath__s</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </div>
 </section>
 
 <script>
-  import { cycleTheme, applyTheme } from '../lib/theme';
+  import { applyTheme, cycleTheme, initTheme, normalizeTheme } from '../lib/theme';
 
   const themeBtn = document.getElementById('proto-b-theme');
   const themeLabel = document.getElementById('proto-b-theme-label');
   const themeIcons = { dark: '☾ ', light: '☀ ', contrast: '◐ ' };
 
-  const updateThemeUI = (theme) => {
-    if (themeLabel) themeLabel.textContent = 'theme: ' + (themeIcons[theme] || '') + theme;
+  const updateThemeUI = (theme: string) => {
+    const normalized = normalizeTheme(theme);
+    if (themeLabel) themeLabel.textContent = 'theme: ' + (themeIcons[normalized] || '') + normalized;
+    if (themeBtn) {
+      const label = `Switch to ${cycleTheme(normalized)} theme`;
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+    }
   };
+
+  const initial = initTheme();
+  updateThemeUI(initial);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const current = normalizeTheme(document.documentElement.getAttribute('data-theme'));
       const next = cycleTheme(current);
       applyTheme(next);
       updateThemeUI(next);
     });
-
-    const initial = document.documentElement.getAttribute('data-theme') || 'dark';
-    updateThemeUI(initial);
   }
+
+  document.addEventListener('themechange', (event) => {
+    const detail = (event as CustomEvent<{ theme?: string }>).detail;
+    updateThemeUI(detail?.theme ?? document.documentElement.getAttribute('data-theme') ?? 'dark');
+  });
 </script>
 
 <style>
   .proto-b {
-    position: relative;
-    font-family: var(--font-mono);
-    padding: 2rem 0 4rem;
-    overflow: hidden;
+    --proto-container: 72rem;
+    --proto-pad: clamp(1.5rem, 4vw, 3rem);
+    --proto-section-space: clamp(4rem, 8vw, 7rem);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-block: 0 4rem;
     min-height: 100vh;
     background: var(--color-bg);
     color: var(--color-text);
     transition: background 0.3s, color 0.3s;
   }
 
-  .proto-b__inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 24rem 1fr;
-    gap: 3rem;
-    align-items: start;
-    max-width: 64rem;
+  .proto-b *,
+  .proto-b *::before,
+  .proto-b *::after {
+    box-sizing: border-box;
   }
 
-  .proto-b__sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    position: sticky;
-    top: 2rem;
+  .proto-b__container {
+    width: 100%;
+    max-width: var(--proto-container);
+    margin-inline: auto;
+    padding-inline: var(--proto-pad);
   }
 
-  .proto-b__card {
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    padding: 1rem 1rem 0.25rem;
-    transition: background 0.3s, border-color 0.3s;
-  }
-
-  .proto-b__nav-card {
-    padding-bottom: 0.75rem;
-  }
-
-  .proto-b__prompt {
-    margin-bottom: 0.5rem;
-    color: var(--color-accent);
-    font-weight: 500;
-    font-size: 0.82rem;
+  .proto-b__top {
     display: flex;
     align-items: center;
-    gap: 0;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--color-border);
+    transition: border-color 0.3s;
+  }
+
+  .proto-b__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
     transition: color 0.3s;
   }
 
-  .proto-b__big-prompt {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
-    color: var(--color-accent);
+  .proto-b__top-right {
     display: flex;
     align-items: center;
-    gap: 0;
-    transition: color 0.3s;
-  }
-
-  .proto-b__prompt-symbol {
-    color: var(--color-accent);
-    font-weight: 700;
-    margin-right: 0.5rem;
-    flex-shrink: 0;
-    transition: color 0.3s;
-  }
-
-  .proto-b__cmd-text {
-    overflow: hidden;
-    white-space: nowrap;
-    display: inline-block;
-    max-width: 0;
-    animation: protoBType 2.5s steps(40, end) forwards;
-    animation-delay: 0.2s;
-    transition: color 0.3s;
-  }
-
-  .proto-b__card:nth-child(2) .proto-b__cmd-text { animation-delay: 0.7s; }
-  .proto-b__card:nth-child(3) .proto-b__cmd-text { animation-delay: 1.2s; }
-  .proto-b__card:nth-child(4) .proto-b__cmd-text { animation-delay: 1.7s; }
-
-  @keyframes protoBType {
-    from { max-width: 0; border-right: 2px solid var(--color-accent); }
-    90% { border-right: 2px solid var(--color-accent); }
-    to { max-width: 40ch; border-right: 2px solid transparent; }
+    flex-wrap: wrap;
+    gap: 8px 24px;
   }
 
   .proto-b__nav {
     display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    margin-bottom: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
   }
 
-  .proto-b__nav-link {
-    display: block;
-    padding: 0.3rem 0.5rem;
-    font-size: 0.82rem;
+  .proto-b__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: var(--color-text-muted);
     text-decoration: none;
-    border-radius: 0.25rem;
-    transition: color 0.15s, background 0.15s;
+    transition: color 0.2s;
   }
 
-  .proto-b__nav-link:hover {
-    color: var(--color-accent);
-    background: var(--color-code-bg);
+  .proto-b__nav a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .proto-b__theme-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.4rem 0.5rem;
-    font-size: 0.82rem;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.2;
     background: var(--color-code-bg);
     border: 1px solid var(--color-border);
     border-radius: 2rem;
     color: var(--color-accent);
     cursor: pointer;
-    font-family: var(--font-mono);
     transition: border-color 0.2s, color 0.2s, background 0.3s;
-    width: 100%;
   }
 
   .proto-b__theme-btn:hover {
@@ -253,252 +263,388 @@ Focus:   ML, Agentic AI, Statistics
     background: var(--color-card-bg);
   }
 
-  .proto-b__block {
-    background: var(--color-code-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 0.375rem;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.8rem;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-break: break-all;
-    color: var(--color-text);
-    transition: background 0.3s, border-color 0.3s, color 0.3s;
+  .proto-b__hero {
+    padding-block: clamp(1.5rem, 3vw, 2rem);
   }
 
-  .proto-b__whoami {
-    border-left: 2px solid var(--color-accent);
-    transition: border-color 0.3s;
-  }
-
-  .proto-b__contact {
-    background: var(--color-code-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 0.375rem;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.8rem;
-    line-height: 1.8;
-    color: var(--color-text);
-    transition: background 0.3s, border-color 0.3s, color 0.3s;
-  }
-
-  .proto-b__contact-line {
-    display: block;
-  }
-
-  .proto-b__contact-key {
-    display: inline-block;
-    width: 5rem;
+  .proto-b__prompt,
+  .proto-b__big-prompt {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    line-height: 1.5;
     color: var(--color-accent);
     transition: color 0.3s;
   }
 
-  .proto-b__contact a {
-    color: var(--color-text);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .proto-b__contact a:hover {
+  .proto-b__prompt-symbol {
+    flex: none;
     color: var(--color-accent);
+    font-weight: 700;
+    transition: color 0.3s;
   }
 
-  .proto-b__badge-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-
-  @keyframes protoBFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-
-  @keyframes protoBGlow {
-    0%, 100% { box-shadow: 0 0 6px rgba(0,0,0,0.1); }
-    50% { box-shadow: 0 0 14px rgba(0,0,0,0.2); }
-  }
-
-  .proto-b__badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.78rem;
-    font-weight: 500;
-    border-radius: 2rem;
-    background: var(--color-code-bg);
-    color: var(--color-accent);
-    border: 1px solid var(--color-border);
-    cursor: default;
-    transition: border-color 0.2s, color 0.2s, background 0.3s, border-color 0.3s;
-    animation: protoBFloat 3s ease-in-out infinite;
-  }
-
-  .proto-b__badge:nth-child(1) { animation-delay: 0s; color: #a78bfa; border-color: rgba(167, 139, 250, 0.3); }
-  .proto-b__badge:nth-child(2) { animation-delay: 0.3s; color: #22d3ee; border-color: rgba(34, 211, 238, 0.3); }
-  .proto-b__badge:nth-child(3) { animation-delay: 0.6s; color: #34d399; border-color: rgba(52, 211, 153, 0.3); }
-  .proto-b__badge:nth-child(4) { animation-delay: 0.9s; color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); }
-  .proto-b__badge:nth-child(5) { animation-delay: 1.2s; color: #f472b6; border-color: rgba(244, 114, 182, 0.3); }
-
-  .proto-b__badge:hover {
-    animation: protoBGlow 1s ease-in-out infinite;
-    border-color: currentColor;
+  .proto-b__cmd-text {
+    min-width: 0;
   }
 
   .proto-b__headline {
+    margin: 0 0 16px;
     font-family: var(--font-sans);
-    font-size: 2.5rem;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1.06;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin-bottom: 0.75rem;
-    transition: color 0.3s;
-  }
-
-  .proto-b__accent {
-    color: var(--color-accent);
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    text-wrap: balance;
     transition: color 0.3s;
   }
 
   .proto-b__lead {
+    max-width: 62ch;
+    margin: 0 0 24px;
     font-family: var(--font-sans);
-    font-size: 1rem;
-    color: var(--color-text-muted);
+    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
     line-height: 1.6;
-    margin-bottom: 1rem;
-    transition: color 0.3s;
-  }
-
-  .proto-b__hr {
-    border: none;
-    border-top: 1px solid var(--color-border);
-    margin: 1.5rem 0;
-    transition: border-color 0.3s;
-  }
-
-  .proto-b__post {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 0.75rem;
-    padding: 1rem 0.75rem;
-    margin: 0 -0.75rem;
-    border-bottom: 1px solid var(--color-border);
-    border-radius: 0.375rem;
-    transition: background 0.2s, padding-left 0.2s, border-color 0.3s;
-  }
-
-  .proto-b__post:hover {
-    background: var(--color-card-bg);
-    padding-left: 1.25rem;
-  }
-
-  .proto-b__post:last-of-type { border-bottom: none; }
-
-  .proto-b__post-meta {
-    font-size: 0.8rem;
     color: var(--color-text-muted);
     transition: color 0.3s;
-  }
-
-  .proto-b__date { display: block; }
-
-  .proto-b__type {
-    font-size: 0.75rem;
-    color: var(--color-accent);
-    transition: color 0.3s;
-  }
-
-  .proto-b__post-title {
-    font-family: var(--font-sans);
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-  }
-
-  .proto-b__post-title a {
-    color: var(--color-text);
-    transition: color 0.2s;
-  }
-
-  .proto-b__post-title a:hover {
-    color: var(--color-accent);
-  }
-
-  .proto-b__post-desc {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    font-family: var(--font-sans);
-    line-height: 1.6;
-    transition: color 0.3s;
-  }
-
-  .proto-b__more {
-    font-size: 0.85rem;
-    margin-top: 0.75rem;
-  }
-
-  .proto-b__more a {
-    color: var(--color-accent);
-    transition: color 0.3s;
-  }
-
-  .proto-b__more a:hover {
-    color: var(--color-accent-hover);
   }
 
   .proto-b__btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.625rem 1.5rem;
-    font-size: 0.85rem;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.2;
     font-weight: 600;
     border-radius: 0.375rem;
-    transition: all 0.2s, background 0.3s, border-color 0.3s, color 0.3s;
     text-decoration: none;
-    font-family: var(--font-mono);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
   }
 
   .proto-b__btn--primary {
     background: var(--color-accent);
-    color: #0c0c10;
+    color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
   }
 
   .proto-b__btn--primary:hover {
     background: var(--color-accent-hover);
     border-color: var(--color-accent-hover);
-    box-shadow: 0 0 14px rgba(0, 0, 0, 0.25);
-    color: #0c0c10;
+    color: var(--color-on-accent);
   }
 
-  .proto-b__btn--secondary {
-    border: 1.5px solid var(--color-border);
+  .proto-b__section {
+    min-width: 0;
+  }
+
+  .proto-b__latest {
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding-bottom: 8px;
+  }
+
+  .proto-b__heading {
+    margin: 0 0 16px;
+    font-family: var(--font-sans);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     color: var(--color-text);
+    text-wrap: balance;
+    transition: color 0.3s;
   }
 
-  .proto-b__btn--secondary:hover {
-    border-color: var(--color-accent);
+  .proto-b__latest-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border);
+    transition: border-color 0.3s;
+  }
+
+  .proto-b__latest-list :global(.post-card) {
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 24px 0;
+    background: transparent;
+    transition: border-color 0.3s;
+  }
+
+  .proto-b__latest-list :global(.post-card:last-child) {
+    border-bottom: none;
+  }
+
+  .proto-b__latest-list :global(.post-card__link) {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .proto-b__latest-list :global(.post-card__title) {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+    text-wrap: balance;
+    transition: color 0.2s;
+  }
+
+  .proto-b__latest-list :global(.post-card__link:hover .post-card__title) {
     color: var(--color-accent);
   }
 
-  .proto-b__btn--link {
-    padding: 0.625rem 0.5rem;
+  .proto-b__latest-list :global(.post-card__meta) {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
     color: var(--color-text-muted);
+    transition: color 0.3s;
   }
 
-  .proto-b__btn--link:hover {
+  .proto-b__latest-list :global(.post-card__excerpt) {
+    max-width: 65ch;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    transition: color 0.3s;
+  }
+
+  .proto-b__latest-list :global(.post-card__tags) {
+    display: none;
+  }
+
+  .proto-b__more {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .proto-b__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+  }
+
+  .proto-b__more a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .proto-b__services,
+  .proto-b__about {
+    margin-top: var(--proto-section-space);
+  }
+
+  .proto-b__services-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-bottom: 24px;
+  }
+
+  .proto-b__service {
+    min-width: 0;
+    border-top: 1px solid var(--color-border);
+    padding: 24px 0;
+    transition: border-color 0.3s;
+  }
+
+  .proto-b__service-title {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    transition: color 0.3s;
+  }
+
+  .proto-b__service-desc {
+    max-width: 70ch;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    transition: color 0.3s;
+  }
+
+  .proto-b__services-note,
+  .proto-b__services-breadth {
+    max-width: 70ch;
+    margin: 0;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    transition: color 0.3s;
+  }
+
+  .proto-b__services-note {
+    font-size: 1rem;
+  }
+
+  .proto-b__services-breadth {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+    max-width: 75ch;
+    transition: border-color 0.3s;
+  }
+
+  .proto-b__about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 32px 48px;
+    align-items: start;
+  }
+
+  .proto-b__about-col {
+    min-width: 0;
+  }
+
+  .proto-b__about-col .proto-b__prompt {
+    margin-bottom: 16px;
+  }
+
+  .proto-b__bio {
+    max-width: 65ch;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    transition: color 0.3s;
+  }
+
+  .proto-b__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proto-b__contact-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    min-height: 0;
+    padding-block: 2px;
+    line-height: 1.45;
+  }
+
+  .proto-b__contact-key {
+    flex: 0 0 4.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+    transition: color 0.3s;
+  }
+
+  .proto-b__contact-line a {
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+
+  .proto-b__contact-line a:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  @media (pointer: coarse) {
+    .proto-b__contact-line {
+      align-items: center;
+      min-height: 44px;
+      padding-block: 0;
+    }
+
+    .proto-b__contact-line a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .proto-b__services-list {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .proto-b__about-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
   }
 
   @media (max-width: 640px) {
-    .proto-b { padding: 1.5rem 0 3rem; }
-    .proto-b__inner { grid-template-columns: 1fr; gap: 1.5rem; }
-    .proto-b__sidebar { position: static; }
-    .proto-b__headline { font-size: 1.75rem; }
-    .proto-b__post { grid-template-columns: 1fr; gap: 0.25rem; }
-    .proto-b__post-meta { display: flex; gap: 0.5rem; }
+    .proto-b {
+      padding-bottom: 3rem;
+    }
+
+    .proto-b__top {
+      align-items: flex-start;
+      padding-block: 12px 16px;
+    }
+
+    .proto-b__top-right {
+      gap: 8px 16px;
+    }
+
+    .proto-b__nav {
+      gap: 8px 16px;
+    }
+
+    .proto-b__hero {
+      padding-block: 32px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .proto-b__top-right {
+      gap: 8px 12px;
+    }
+
+    .proto-b__nav {
+      gap: 8px 12px;
+    }
+
+    .proto-b__theme-btn {
+      padding-inline: 10px;
+    }
   }
 </style>

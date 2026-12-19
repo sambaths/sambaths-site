@@ -19,9 +19,10 @@ export interface Props {
   type?: 'website' | 'article';
   publishedTime?: string;
   tags?: string[];
+  absoluteTitle?: boolean;
 }
 
-const { title, description, image, url, type, publishedTime, tags } = Astro.props;
+const { title, description, image, url, type, publishedTime, tags, absoluteTitle } = Astro.props;
 const currentPath = Astro.url.pathname;
 ---
 
@@ -32,10 +33,11 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Sambath S" href="/feed.xml" />
-    <script is:inline>(function(){var t=localStorage.getItem('theme');t&&document.documentElement.setAttribute('data-theme',t)})()</script>
-    <SEO title={title} description={description} image={image} url={url} type={type} publishedTime={publishedTime} tags={tags} />
+    <script is:inline>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'&&t!=='contrast'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <SEO title={title} description={description} image={image} url={url} type={type} publishedTime={publishedTime} tags={tags} absoluteTitle={absoluteTitle} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="container masthead__inner">
         <a href="/" class="masthead__brand">Sambath S</a>
@@ -44,11 +46,16 @@ const currentPath = Astro.url.pathname;
           <a href="/blog" class={currentPath.startsWith('/blog') ? 'nav-link nav-link--active' : 'nav-link'}>Blog</a>
 
         </nav>
-        {currentPath !== '/' && <ThemeToggle />}
       </div>
     </header>
 
-    <main>
+    {currentPath !== '/' && (
+      <div class="page-theme">
+        <ThemeToggle />
+      </div>
+    )}
+
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -78,6 +85,14 @@ const currentPath = Astro.url.pathname;
 </html>
 
 <style>
+  .page-theme {
+    display: flex;
+    justify-content: flex-end;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.75rem var(--content-padding) 0;
+  }
+
   .masthead {
     display: none;
   }
