@@ -1,0 +1,27 @@
+---
+// Served only on draw.sambaths.com (see src/middleware.ts).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Draw from '../components/Draw.jsx';
+---
+
+<BaseLayout
+  title="Draw"
+  description="A quick Excalidraw sketchpad — draw, export, and clear. Nothing is saved between visits."
+  url="https://draw.sambaths.com/"
+>
+  <div class="draw-page">
+    <Draw client:only="react" />
+  </div>
+</BaseLayout>
+
+<style>
+  .draw-page {
+    height: calc(100dvh - 3.5rem);
+    width: 100%;
+  }
+
+  /* Let the canvas fill the rest of the viewport instead of forcing 100vh. */
+  :global(main:has(.draw-page)) {
+    min-height: 0 !important;
+  }
+</style>
