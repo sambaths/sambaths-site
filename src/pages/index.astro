@@ -1,6 +1,6 @@
 ---
-export const prerender = true;
-
+// Rendered on demand (not prerendered) so src/middleware.ts can serve the
+// draw page at draw.sambaths.com/; the response is cached at the CDN edge.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TerminalHome from '../components/TerminalHome.astro';
 ---

@@ -5,17 +5,29 @@ import { defineMiddleware } from 'astro:middleware';
 const DRAW_HOST = 'draw.sambaths.com';
 const DRAW_ROUTE = '/draw';
 
-export const onRequest = defineMiddleware((context, next) => {
+// The home page is rendered on demand (so this middleware runs for it), so it is
+// cached at the CDN edge to keep it as fast as the prerendered version was.
+const HTML_CACHE = 'public, s-maxage=3600, stale-while-revalidate=86400';
+
+export const onRequest = defineMiddleware(async (context, next) => {
   const host = context.url.host.split(':')[0];
   const isDrawHost = host === DRAW_HOST;
 
   if (isDrawHost && context.url.pathname === '/') {
-    return context.rewrite(DRAW_ROUTE);
+    const rewritten = await context.rewrite(DRAW_ROUTE);
+    rewritten.headers.set('Cache-Control', HTML_CACHE);
+    return rewritten;
   }
 
   if (!isDrawHost && context.url.pathname === DRAW_ROUTE) {
     return new Response('Not found', { status: 404 });
   }
 
-  return next();
+  const response = await next();
+
+  if (context.url.pathname === '/') {
+    response.headers.set('Cache-Control', HTML_CACHE);
+  }
+
+  return response;
 });

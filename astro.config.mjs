@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   output: 'server',
-  adapter: vercel({ middlewareMode: 'edge' }),
+  adapter: vercel(),
   site: 'https://sambaths.com',
   integrations: [
     mdx(),
